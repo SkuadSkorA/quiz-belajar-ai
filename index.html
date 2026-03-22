@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz Affiliate TikTok Shop | Belajar AI</title><style>
+:root {
+  --primary: #0f172a;
+  --secondary: #1e293b;
+  --accent: #38bdf8;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --text: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--primary), var(--secondary);
+  color: var(--text);
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: var(--accent);
+}
+
+.progress-bar {
+  height: 8px;
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: 0.3s;
+}
+
+.question-box {
+  margin-bottom: 25px;
+}
+
+.options button {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 10px;
+  background: #334155;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.options button:hover {
+  background: var(--accent);
+}
+
+.selected {
+  background: var(--accent) !important;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 30px;
+  padding: 20px;
+  background: #020617;
+  border-radius: 12px;
+}
+
+.pass {
+  color: var(--success);
+}
+
+.fail {
+  color: var(--danger);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+</style></head><body><div class="container">
+<h1>Kuiz Affiliate TikTok Shop 🚀</h1><div class="progress-bar">
+<div class="progress" id="progress"></div>
+</div><div id="quiz"></div><button class="submit-btn" onclick="submitQuiz()">Hantar Jawapan</button>
+
+<div id="result"></div><div class="footer">
+Belajar AI Society | Upgrade Skill. Scale Income.
+</div>
+</div><script>
+
+const quizData = [
+{q:"1. Tujuan utama Affiliate TikTok Shop?",a:["Jual produk sendiri","Promosi produk orang & dapat komisen","Buat live sahaja","Jadi influencer"],c:1},
+{q:"2. Elemen paling penting video?",a:["Editing heavy","Hook 3 saat pertama","Music","Durasi panjang"],c:1},
+{q:"3. CTR bermaksud?",a:["Click Through Rate","Content Rate","Conversion Rate","Creative Ratio"],c:0},
+{q:"4. Video convert tinggi?",a:["Panjang","Straight to point","Banyak effect","Slow intro"],c:1},
+{q:"5. Content paling power?",a:["Review jujur","Dance","Vlog","Motivasi"],c:0},
+{q:"6. AI digunakan untuk?",a:["Edit sahaja","Generate idea & video","Upload","Delete"],c:1},
+{q:"7. Hook terbaik?",a:["Perlahan","Mengelirukan","Curiosity trigger","Panjang"],c:2},
+{q:"8. Conversion rate?",a:["Views","Like","% beli selepas klik","Comment"],c:2},
+{q:"9. Produk viral biasanya?",a:["Murah","Solve problem","Random","Lama"],c:1},
+{q:"10. Strategi efektif?",a:["1 video","10 video","Consistency + testing","Live sahaja"],c:2},
+{q:"11. Ramai gagal sebab?",a:["Tiada modal","Tiada strategi","Tiada phone","Tiada internet"],c:1},
+{q:"12. Kelebihan AI video?",a:["Cepat scale","Cantik","Mahal","Rare"],c:0},
+{q:"13. Niche cepat grow?",a:["Random","Fashion/Beauty","Politics","Gaming"],c:1},
+{q:"14. Retention?",a:["Share","Watch time","Follower","Comment"],c:1},
+{q:"15. Scaling?",a:["Stop","Tambah output & optimize","Delete video","Follow trend"],c:1}
+];
+
+let answers = new Array(quizData.length).fill(null);
+
+const quizContainer = document.getElementById("quiz");
+const progressBar = document.getElementById("progress");
+
+quizData.forEach((q, index) => {
+  const div = document.createElement("div");
+  div.classList.add("question-box");
+
+  let html = `<h3>${q.q}</h3><div class="options">`;
+
+  q.a.forEach((opt, i) => {
+    html += `<button onclick="selectAnswer(${index}, ${i}, this)">${opt}</button>`;
+  });
+
+  html += `</div>`;
+  div.innerHTML = html;
+  quizContainer.appendChild(div);
+});
+
+function selectAnswer(qIndex, aIndex, el) {
+  answers[qIndex] = aIndex;
+
+  const buttons = el.parentNode.querySelectorAll("button");
+  buttons.forEach(btn => btn.classList.remove("selected"));
+  el.classList.add("selected");
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = answers.filter(a => a !== null).length;
+  const percent = (answered / quizData.length) * 100;
+  progressBar.style.width = percent + "%";
+}
+
+function submitQuiz() {
+  let score = 0;
+
+  quizData.forEach((q, i) => {
+    if (answers[i] === q.c) score++;
+  });
+
+  let percent = Math.round((score / quizData.length) * 100);
+
+  let resultHTML = `<div class="result">`;
+  resultHTML += `<h2>Skor: ${percent}%</h2>`;
+
+  if (percent >= 70) {
+    resultHTML += `<p class="pass">🔥 Tahniah! Anda sudah berada di level Affiliate yang solid. Fokus sekarang: SCALE & SYSTEM. Jangan berhenti di sini.</p>`;
+  } else {
+    resultHTML += `<p class="fail">💡 Anda belum gagal — anda cuma belum optimize. Affiliate bukan nasib. Ia sistem. Belajar, adjust, repeat. Breakthrough anda dekat.</p>`;
+  }
+
+  resultHTML += `<h3>Jawapan Betul:</h3>`;
+
+  quizData.forEach((q, i) => {
+    resultHTML += `<p>${q.q}<br><strong>${q.a[q.c]}</strong></p>`;
+  });
+
+  resultHTML += `<hr>
+  <p>🚀 Nak upgrade lagi? Join komuniti Belajar AI dan scale income bersama.</p>`;
+
+  resultHTML += `</div>`;
+
+  document.getElementById("result").innerHTML = resultHTML;
+
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+</script></body>
+</html>
